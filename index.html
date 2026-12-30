@@ -8,12 +8,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* WMB 파스텔 라이트 테마 */
+  --bg:#f5f7fa;--bg2:#ffffff;--bg3:#f0f3f7;--bg4:#e8ecf1;
+  --bd:#d0d7de;--bd2:#e1e6eb;
+  --tx:#1f1f1f;--t2:#4a5568;--t3:#718096;
+  --ac:#2563eb;--a2:#1d4ed8;
+  --gr:#0a7c42;--g2:#059669;
+  --or:#b45309;--re:#cc0000;--pu:#7c3aed;
+  /* WMB 파스텔 KPI 카드 색상 c1~c6 */
+  --c1:#dbeafe;--c1b:#93c5fd;  /* 파랑 */
+  --c2:#dcfce7;--c2b:#86efac;  /* 초록 */
+  --c3:#fef9c3;--c3b:#fde047;  /* 노랑 */
+  --c4:#ede9fe;--c4b:#c4b5fd;  /* 보라 */
+  --c5:#fce7f3;--c5b:#f9a8d4;  /* 분홍 */
+  --c6:#f1f5f9;--c6b:#cbd5e1;  /* 회색 */
+  /* WMB 조건부 색상 */
+  --ok:#0a7c42;--warn:#b45309;--danger:#cc0000;
+}
+/* 다크 테마 */
+[data-theme="dark"]{
   --bg:#0d1117;--bg2:#161b22;--bg3:#1c2128;--bg4:#21262d;
   --bd:#30363d;--bd2:#21262d;
-  --tx:#e6edf3;--t2:#8b949e;--t3:#6e7681;
-  --ac:#58a6ff;--a2:#1f6feb;
-  --gr:#3fb950;--g2:#238636;
-  --or:#f0883e;--re:#f85149;--pu:#bc8cff;
+  --tx:#e6edf3;--t2:#9ca3af;--t3:#6b7280;
+  --ac:#60a5fa;--a2:#3b82f6;
+  --gr:#34d399;--g2:#10b981;
+  --or:#fbbf24;--re:#f87171;--pu:#a78bfa;
+  --c1:#1e3a5f;--c1b:#2563eb;
+  --c2:#14432a;--c2b:#059669;
+  --c3:#422006;--c3b:#b45309;
+  --c4:#2e1065;--c4b:#7c3aed;
+  --c5:#500724;--c5b:#db2777;
+  --c6:#1e293b;--c6b:#475569;
+  --ok:#34d399;--warn:#fbbf24;--danger:#f87171;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);height:100vh;overflow:hidden;font-size:18px;line-height:1.6}
@@ -22,8 +48,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 ::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
 
 /* LOGIN */
-#loginScreen{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#0d1117 100%);z-index:9999}
-.lbox{background:var(--bg2);border:1px solid var(--bd);border-radius:20px;padding:40px 36px;width:420px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#loginScreen{display:flex;align-items:center;justify-content:center;position:fixed;inset:0;background:linear-gradient(145deg,#e6ecf2 0%,#f8f9fb 40%,#edf1f6 100%);z-index:9999}
+[data-theme="dark"] #loginScreen{background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#0d1117 100%)}
+.lbox{background:var(--bg2);border:1px solid var(--bd);border-radius:20px;padding:40px 36px;width:420px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+[data-theme="dark"] .lbox{box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .llogo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
 .llogo-ico{width:44px;height:44px;background:linear-gradient(135deg,#0969da,#1a7f37);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 12px rgba(9,105,218,.3)}
 .llogo h1{font-size:18px;font-weight:700;letter-spacing:-.3px}
@@ -53,7 +81,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 
 /* APP */
 #app{display:none;flex-direction:column;height:100vh;overflow:hidden;position:relative}
-.hdr{background:var(--bg2);border-bottom:1px solid var(--bd);padding:0 24px;display:flex;align-items:center;gap:10px;height:56px;position:sticky;top:0;z-index:200;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr{background:var(--bg2);border-bottom:1px solid var(--bd);padding:0 24px;display:flex;align-items:center;gap:10px;height:56px;position:sticky;top:0;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .hdr-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;flex-shrink:0}
 .hdr-logo .ico{width:28px;height:28px;background:linear-gradient(135deg,#0969da,#1a7f37);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(9,105,218,.25)}
 .hnav{display:flex;gap:3px;flex:1;margin-left:8px}
@@ -107,7 +135,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 .m-scroll-body .tw{border:none;border-radius:0;box-shadow:none}
 .tbl{width:100%;border-collapse:collapse;table-layout:fixed;word-break:break-all;font-size:16px}
 .tbl thead tr{background:var(--bg3);border-bottom:1px solid var(--bd)}
-.tbl th{padding:10px 14px;text-align:left;font-weight:600;color:var(--t2);font-size:14px;white-space:nowrap;border-right:1px solid var(--bd2);text-transform:uppercase;letter-spacing:.3px}
+.tbl th{padding:10px 14px;text-align:center;font-weight:600;color:var(--t2);font-size:14px;white-space:nowrap;border-right:1px solid var(--bd2);text-transform:uppercase;letter-spacing:.3px}
 .tbl th:last-child{border-right:none}
 .tbl tbody tr{border-bottom:1px solid var(--bd2);transition:background .15s}
 .tbl tbody tr:last-child{border-bottom:none}
@@ -614,9 +642,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 }
 /* 고정 헤더: 타이틀/스텝바/검색바 */
 .pg-hdr {
-  flex-shrink: 0;               /* 절대 줄어들지 않음 */
+  flex-shrink: 0;
   background: var(--bg);
-  padding-bottom: 8px;
+  padding: 0 0 8px 0;
 }
 /* 스크롤 바디: 남은 공간 전부 차지 + 세로 스크롤 */
 .pg-body {
@@ -629,7 +657,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 /* Master DB 테이블 래퍼 */
 .mTblWrap {
   border: 1px solid var(--bd);
-  border-radius: 8px;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
@@ -917,13 +946,55 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
   --gr:#1a7f37;--g2:#116329;
   --or:#bc4c00;--re:#cf222e;--pu:#8250df;
 }
-[data-theme="light"] body{background:var(--bg)}
-[data-theme="light"] #loginScreen{background:linear-gradient(145deg,#e6ecf2 0%,#f8f9fb 40%,#edf1f6 100%)}
-[data-theme="light"] .hdr{box-shadow:0 1px 4px rgba(0,0,0,.08)}
-[data-theme="light"] .card{box-shadow:0 1px 4px rgba(0,0,0,.05)}
-[data-theme="light"] .pipe-circle{box-shadow:0 2px 8px rgba(0,0,0,.08)}
-[data-theme="light"] .lbox{box-shadow:0 20px 60px rgba(0,0,0,.12)}
 .lang-btn.active,.lang-btn:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+
+/* ══ WMB 표준 KPI 카드 ══ */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi-card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ok);border-radius:14px 0 0 14px;transition:width .25s}
+.kpi-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.kpi-card:hover::before{width:5px}
+.kpi-card.on::before{width:5px}
+.kpi-card.c1{background:var(--c1)}.kpi-card.c2{background:var(--c2)}.kpi-card.c3{background:var(--c3)}
+.kpi-card.c4{background:var(--c4)}.kpi-card.c5{background:var(--c5)}.kpi-card.c6{background:var(--c6)}
+.kpi-title{font-size:16px;font-weight:700;color:#1f1f1f;margin-bottom:8px;letter-spacing:-.2px}
+.kpi-value{font-size:32px;font-weight:800;color:#1f1f1f;font-family:'Segoe UI',system-ui,monospace;line-height:1.1}
+.kpi-unit{font-size:14px;font-weight:400;color:var(--t2);margin-left:2px}
+.kpi-sub{font-size:13px;color:var(--t2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-bar{height:4px;background:var(--bg4);border-radius:2px;margin-top:8px;overflow:hidden}
+.kpi-bar-fill{height:100%;border-radius:2px;transition:width .5s ease}
+[data-theme="dark"] .kpi-title,[data-theme="dark"] .kpi-value{color:#e6edf3}
+
+/* ══ WMB 뉴스바 ══ */
+.news-bar{height:34px;background:#fffbeb;border-bottom:1px solid #fde68a;display:flex;align-items:center;padding:0 16px;font-size:13px;overflow:hidden;flex-shrink:0}
+.news-label{background:#fbbf24;color:#1f1f1f;padding:2px 10px;border-radius:4px;font-weight:700;font-size:12px;margin-right:12px;white-space:nowrap;flex-shrink:0}
+.news-scroll{flex:1;overflow:hidden;position:relative;height:100%;display:flex;align-items:center}
+.news-text{white-space:nowrap;animation:newsScroll 30s linear infinite}
+.news-close{background:none;border:none;cursor:pointer;font-size:16px;color:var(--t2);margin-left:8px;flex-shrink:0;padding:2px}
+@keyframes newsScroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+[data-theme="dark"] .news-bar{background:#2d2006;border-color:#78350f}
+[data-theme="dark"] .news-label{background:#92400e;color:#fef3c7}
+
+/* ══ WMB 섹션 카드 ══ */
+.wmb-section{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.wmb-section-hdr{padding:14px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;color:var(--tx);cursor:pointer;user-select:none;transition:background .15s}
+.wmb-section-hdr:hover{background:var(--bg3)}
+.wmb-section-hdr .toggle-ico{font-size:14px;color:var(--t2);transition:transform .2s}
+.wmb-section-hdr .toggle-ico.collapsed{transform:rotate(-90deg)}
+.wmb-section-body{padding:16px 20px}
+.wmb-section-body.collapsed{display:none}
+
+/* ══ WMB 테마 토글 버튼 ══ */
+.theme-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--bg3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s}
+.theme-toggle:hover{border-color:var(--ac);background:rgba(37,99,235,.08)}
+
+
+/* 다크 테마 보완 */
+[data-theme="dark"] .hdr{box-shadow:0 1px 3px rgba(0,0,0,.2)}
+[data-theme="dark"] .wmb-section{box-shadow:0 1px 3px rgba(0,0,0,.15)}
+[data-theme="dark"] .kpi-card{box-shadow:0 1px 3px rgba(0,0,0,.2)}
+[data-theme="dark"] .kpi-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.3)}
+[data-theme="dark"] .news-text{color:#fef3c7}
 
 </style>
 </head>
@@ -2087,24 +2158,23 @@ function pgDash() {
   });
   pipeHtml += '</div></div>';
 
-  var html = '<div style="padding:14px 16px">'
-  + pipeHtml
-  // ── 종합 프로세스 KPI ──
-  + '<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px;margin-bottom:14px;overflow:hidden">'
-  + '<div style="padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
-  + '<div style="font-size:17px;font-weight:700">📊 종합 프로세스 KPI</div>'
-  + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-  + '<span style="font-size:13px;color:var(--t2);font-weight:600">📅 기간</span>'
+  var html = '<div style="padding:16px 18px">'
+  // ── 종합 프로세스 KPI (WMB ECT 패턴: 최상단) ──
+  + '<div class="wmb-section" style="margin-bottom:16px">'
+  + '<div class="wmb-section-hdr" onclick="var b=this.nextElementSibling;var ic=this.querySelector(\'.toggle-ico\');if(b.classList.contains(\'collapsed\')){b.classList.remove(\'collapsed\');ic.classList.remove(\'collapsed\')}else{b.classList.add(\'collapsed\');ic.classList.add(\'collapsed\')}">'
+  + '<div style="display:flex;align-items:center;gap:8px"><span class="toggle-ico">▼</span><span>📊 종합 프로세스 KPI</span></div>'
+  + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:400">'
+  + '<span style="color:var(--t2);font-weight:600">📅 기간</span>'
   + '<input type="date" id="kpiDateFrom" value="'+kpiFrom+'" onchange="pgDash()" style="padding:4px 8px;background:var(--bg3);border:1px solid var(--bd);border-radius:5px;color:var(--tx);font-size:13px;font-family:inherit;outline:none">'
-  + '<span style="font-size:13px;color:var(--t3)">~</span>'
+  + '<span style="color:var(--t3)">~</span>'
   + '<input type="date" id="kpiDateTo" value="'+kpiTo+'" onchange="pgDash()" style="padding:4px 8px;background:var(--bg3);border:1px solid var(--bd);border-radius:5px;color:var(--tx);font-size:13px;font-family:inherit;outline:none">'
   + '<button onclick="document.getElementById(\'kpiDateFrom\').value=\'\';document.getElementById(\'kpiDateTo\').value=\'\';pgDash()" style="padding:3px 8px;background:var(--bg3);border:1px solid var(--bd);border-radius:5px;color:var(--t2);font-size:12px;cursor:pointer;font-family:inherit">초기화</button>'
   + '</div></div>'
-  + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:14px 16px">'
-  // ── KPI TOP5 (클릭→드릴다운 팝업) ──
+  + '<div class="wmb-section-body">'
+  + '<div class="kpi-grid">'
+  // ── KPI TOP5 (WMB 카드 스타일) ──
   + (function(){
     var delayRate = totalEq>0 ? Math.round(delayEq/totalEq*100) : 0;
-    // 전체 리드타임 평균 계산
     var ltDays=[], ltToday=new Date().toISOString().slice(0,10);
     filteredCos.forEach(function(c){
       (state.equipments[c.id]||[]).filter(isEqInRange).forEach(function(eq){
@@ -2115,34 +2185,41 @@ function pgDash() {
     var avgLT = ltDays.length>0 ? Math.round(ltDays.reduce(function(s,v){return s+v;},0)/ltDays.length*10)/10 : 0;
     return ''
     // Card 1: 납기준수율
-    + '<div class="kp-card" onclick="kpiDrill(\'delivery\')" style="background:linear-gradient(135deg,#e8f0fe,#d0e2ff);border-radius:10px;padding:16px;text-align:center">'
-    + '<div style="font-size:18px;color:#1a3a5c;font-weight:600;margin-bottom:6px">📊 납기준수율</div>'
-    + '<div style="font-size:32px;font-weight:800;color:'+(deliveryRate>=95?'#0a7c42':deliveryRate>=80?'#b45309':'#cc0000')+'">'+deliveryRate+'%</div>'
-    + '<div style="font-size:11px;color:#555;margin-top:4px">준수 '+onTimeEq+' / 대상 '+deliveryBase+' · <span style="color:var(--ac)">클릭→상세</span></div></div>'
+    + '<div class="kpi-card c1" onclick="kpiDrill(\'delivery\')">'
+    + '<div class="kpi-title">📊 납기준수율</div>'
+    + '<div class="kpi-value" style="color:'+(deliveryRate>=95?'var(--ok)':deliveryRate>=80?'var(--warn)':'var(--danger)')+'">'+deliveryRate+'%</div>'
+    + '<div class="kpi-sub">준수 '+onTimeEq+' / 대상 '+deliveryBase+'</div>'
+    + '<div class="kpi-sub" style="color:var(--ac);font-size:11px;margin-top:2px">클릭→상세</div></div>'
     // Card 2: 체크리스트 완료율
-    + '<div class="kp-card" onclick="kpiDrill(\'checklist\')" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7);border-radius:10px;padding:16px;text-align:center">'
-    + '<div style="font-size:18px;color:#4a148c;font-weight:600;margin-bottom:6px">📋 체크리스트 완료율</div>'
-    + '<div style="font-size:32px;font-weight:800;color:'+(chkRate>=90?'#0a7c42':chkRate>=50?'#b45309':'#cc0000')+'">'+chkRate+'%</div>'
-    + '<div style="font-size:11px;color:#555;margin-top:4px">'+totalChkDone+' / '+totalChkAll+' 항목 · <span style="color:var(--ac)">클릭→상세</span></div></div>'
+    + '<div class="kpi-card c4" onclick="kpiDrill(\'checklist\')">'
+    + '<div class="kpi-title">📋 체크리스트 완료율</div>'
+    + '<div class="kpi-value" style="color:'+(chkRate>=90?'var(--ok)':chkRate>=50?'var(--warn)':'var(--danger)')+'">'+chkRate+'%</div>'
+    + '<div class="kpi-sub">'+totalChkDone+' / '+totalChkAll+' 항목</div>'
+    + '<div class="kpi-sub" style="color:var(--ac);font-size:11px;margin-top:2px">클릭→상세</div></div>'
     // Card 3: 전체 리드타임
-    + '<div class="kp-card" onclick="kpiDrill(\'leadtime\')" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border-radius:10px;padding:16px;text-align:center">'
-    + '<div style="font-size:18px;color:#e65100;font-weight:600;margin-bottom:6px">⏱️ 전체 리드타임</div>'
-    + '<div style="font-size:32px;font-weight:800;color:'+(avgLT<=90?'#0a7c42':avgLT<=180?'#b45309':'#cc0000')+'">'+(avgLT>0?avgLT.toFixed(1)+'일':'-')+'</div>'
-    + '<div style="font-size:11px;color:#555;margin-top:4px">완료 '+ltDays.length+'건 평균 · <span style="color:var(--ac)">클릭→상세</span></div></div>'
+    + '<div class="kpi-card c3" onclick="kpiDrill(\'leadtime\')">'
+    + '<div class="kpi-title">⏱️ 전체 리드타임</div>'
+    + '<div class="kpi-value" style="color:'+(avgLT<=90?'var(--ok)':avgLT<=180?'var(--warn)':'var(--danger)')+'">'+(avgLT>0?avgLT.toFixed(1)+'일':'-')+'</div>'
+    + '<div class="kpi-sub">완료 '+ltDays.length+'건 평균</div>'
+    + '<div class="kpi-sub" style="color:var(--ac);font-size:11px;margin-top:2px">클릭→상세</div></div>'
     // Card 4: 양산이관 완료율
-    + '<div class="kp-card" onclick="kpiDrill(\'transfer\')" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:10px;padding:16px;text-align:center">'
-    + '<div style="font-size:18px;color:#1b5e20;font-weight:600;margin-bottom:6px">🏭 양산이관 완료율</div>'
-    + '<div style="font-size:32px;font-weight:800;color:'+(overallPct>=90?'#0a7c42':overallPct>=50?'#b45309':'#cc0000')+'">'+overallPct+'%</div>'
-    + '<div style="font-size:11px;color:#555;margin-top:4px">완료 '+doneEq+' / 전체 '+totalEq+' · <span style="color:var(--ac)">클릭→상세</span></div></div>'
+    + '<div class="kpi-card c2" onclick="kpiDrill(\'transfer\')">'
+    + '<div class="kpi-title">🏭 양산이관 완료율</div>'
+    + '<div class="kpi-value" style="color:'+(overallPct>=90?'var(--ok)':overallPct>=50?'var(--warn)':'var(--danger)')+'">'+overallPct+'%</div>'
+    + '<div class="kpi-sub">완료 '+doneEq+' / 전체 '+totalEq+'</div>'
+    + '<div class="kpi-sub" style="color:var(--ac);font-size:11px;margin-top:2px">클릭→상세</div></div>'
     // Card 5: 지연 설비 비율
-    + '<div class="kp-card" onclick="kpiDrill(\'delay\')" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-radius:10px;padding:16px;text-align:center">'
-    + '<div style="font-size:18px;color:#880e4f;font-weight:600;margin-bottom:6px">⚠️ 지연 설비 비율</div>'
-    + '<div style="font-size:32px;font-weight:800;color:'+(delayRate===0?'#0a7c42':'#cc0000')+'">'+delayRate+'%</div>'
-    + '<div style="font-size:11px;color:#555;margin-top:4px">지연 '+delayEq+' / 전체 '+totalEq+' · <span style="color:var(--ac)">클릭→상세</span></div></div>';
+    + '<div class="kpi-card c5" onclick="kpiDrill(\'delay\')">'
+    + '<div class="kpi-title">⚠️ 지연 설비 비율</div>'
+    + '<div class="kpi-value" style="color:'+(delayRate===0?'var(--ok)':'var(--danger)')+'">'+delayRate+'%</div>'
+    + '<div class="kpi-sub">지연 '+delayEq+' / 전체 '+totalEq+'</div>'
+    + '<div class="kpi-sub" style="color:var(--ac);font-size:11px;margin-top:2px">클릭→상세</div></div>';
   })()
-  + '</div></div>'
+  + '</div></div></div>'
+  // ── 11단계 파이프라인 흐름도 ──
+  + pipeHtml
   // ── 기업별 진척 현황 ──
-  + '<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px;margin-bottom:14px;overflow:hidden">'  + '<div onclick="var b=this.nextElementSibling;b.style.display=b.style.display===\'none\'?\'block\':\'none\';this.querySelector(\'.tgl-arrow\').textContent=b.style.display===\'none\'?\'▶\':\'▼\'" style="padding:12px 16px;border-bottom:1px solid var(--bd);font-size:16px;font-weight:700;cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px"><span class="tgl-arrow" style="font-size:14px;color:var(--t2)">▼</span><span>' + t('dash_co_table') + '</span></div>'  + '<div style="overflow-x:auto">'  + '<table style="width:100%;border-collapse:collapse;font-size:16px">'  + '<thead><tr style="background:var(--bg3)">'  + '<th style="padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap">' + t('col_co') + '</th>'  + '<th style="padding:9px 12px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_eq_cnt') + '</th>';
+  + '<div class="wmb-section">'  + '<div class="wmb-section-hdr" onclick="var b=this.nextElementSibling;var ic=this.querySelector(\'.toggle-ico\');if(b.classList.contains(\'collapsed\')){b.classList.remove(\'collapsed\');ic.classList.remove(\'collapsed\')}else{b.classList.add(\'collapsed\');ic.classList.add(\'collapsed\')}"><span class="toggle-ico">▼</span><span style="margin-left:8px">' + t('dash_co_table') + '</span></div>'  + '<div class="wmb-section-body" style="padding:0;overflow-x:auto">'  + '<table style="width:100%;border-collapse:collapse;font-size:16px">'  + '<thead><tr style="background:var(--bg3)">'  + '<th style="padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap">' + t('col_co') + '</th>'  + '<th style="padding:9px 12px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_eq_cnt') + '</th>';
   STEPS.forEach(function(s, _si){ html += '<th style="padding:9px 8px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap;font-size:13px">'+xe(getStepName(_si))+'</th>'; });
   html += '<th style="padding:9px 12px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_rate') + '</th>'  + '</tr></thead><tbody>';
 
@@ -2173,7 +2250,7 @@ function pgDash() {
   // ── 공정별 진척 현황 ──
   + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">'
   // 공정별
-  + '<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden">'  + '<div style="padding:12px 16px;border-bottom:1px solid var(--bd);font-size:16px;font-weight:700">' + t('dash_proc_table') + '</div>'  + '<div style="overflow-y:auto;max-height:320px">'  + '<table style="width:100%;border-collapse:collapse;font-size:16px">'  + '<thead><tr style="background:var(--bg3);position:sticky;top:0">'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_process') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_eq') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_done') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_delay') + '</th>'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_rate') + '</th>'  + '</tr></thead><tbody>';
+  + '<div class="wmb-section" style="margin-bottom:0">'  + '<div class="wmb-section-hdr" style="cursor:default;font-size:18px">' + t('dash_proc_table') + '</div>'  + '<div class="wmb-section-body" style="padding:0;overflow-y:auto;max-height:320px">'  + '<table style="width:100%;border-collapse:collapse;font-size:16px">'  + '<thead><tr style="background:var(--bg3);position:sticky;top:0">'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_process') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_eq') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_done') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_delay') + '</th>'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_rate') + '</th>'  + '</tr></thead><tbody>';
 
   // 공정별 집계
   var gongMap = {};
@@ -2199,7 +2276,7 @@ function pgDash() {
   });
   html += '</tbody></table></div></div>'
   // 설비업체별
-  + '<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden">'  + '<div style="padding:12px 16px;border-bottom:1px solid var(--bd);font-size:16px;font-weight:700">' + t('dash_vend_table') + '</div>'  + '<div style="overflow-y:auto;max-height:320px">'  + '<table style="width:100%;border-collapse:collapse;font-size:16px">'  + '<thead><tr style="background:var(--bg3);position:sticky;top:0">'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_vend') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_eq') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_done') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_delay') + '</th>'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_rate') + '</th>'  + '</tr></thead><tbody>';
+  + '<div class="wmb-section" style="margin-bottom:0">'  + '<div class="wmb-section-hdr" style="cursor:default;font-size:18px">' + t('dash_vend_table') + '</div>'  + '<div class="wmb-section-body" style="padding:0;overflow-y:auto;max-height:320px">'  + '<table style="width:100%;border-collapse:collapse;font-size:16px">'  + '<thead><tr style="background:var(--bg3);position:sticky;top:0">'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_vend') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_eq') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_done') + '</th>'  + '<th style="padding:8px 10px;text-align:center;border-bottom:1px solid var(--bd)">' + t('col_delay') + '</th>'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)">' + t('col_rate') + '</th>'  + '</tr></thead><tbody>';
 
   var vendMap = {};
   filteredCos.forEach(function(co){
@@ -2224,7 +2301,7 @@ function pgDash() {
   });
   html += '</tbody></table></div></div>'  + '</div>'
   // ── 설비별 11단계 진척 상세 ──
-  + '<div style="background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden">'  + '<div onclick="var b=this.nextElementSibling;b.style.display=b.style.display===\'none\'?\'block\':\'none\';this.querySelector(\'.tgl-arrow\').textContent=b.style.display===\'none\'?\'▶\':\'▼\'" style="padding:12px 16px;border-bottom:1px solid var(--bd);font-size:16px;font-weight:700;cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px"><span class="tgl-arrow" style="font-size:14px;color:var(--t2)">▼</span><span>' + t('dash_eq_table') + '</span></div>'  + '<div style="overflow-x:auto;overflow-y:auto;max-height:420px">'  + '<table style="width:100%;border-collapse:collapse;font-size:17px">'  + '<thead><tr style="background:var(--bg3);position:sticky;top:0;z-index:1">'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap">' + t('col_co') + '</th>'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap">' + t('col_equip') + '</th>';
+  + '<div class="wmb-section">'  + '<div class="wmb-section-hdr" onclick="var b=this.nextElementSibling;var ic=this.querySelector(\'.toggle-ico\');if(b.classList.contains(\'collapsed\')){b.classList.remove(\'collapsed\');ic.classList.remove(\'collapsed\')}else{b.classList.add(\'collapsed\');ic.classList.add(\'collapsed\')}"><span class="toggle-ico">▼</span><span style="margin-left:8px">' + t('dash_eq_table') + '</span></div>'  + '<div class="wmb-section-body" style="padding:0;overflow-x:auto;overflow-y:auto;max-height:420px">'  + '<table style="width:100%;border-collapse:collapse;font-size:17px">'  + '<thead><tr style="background:var(--bg3);position:sticky;top:0;z-index:1">'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap">' + t('col_co') + '</th>'  + '<th style="padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap">' + t('col_equip') + '</th>';
   STEPS.forEach(function(s,si){
     html += '<th style="padding:8px 6px;text-align:center;border-bottom:1px solid var(--bd);white-space:nowrap;font-size:15px;color:var(--t2)">'+(si+1)+'.'+xe(getStepName(si))+'</th>';
   });
@@ -2251,11 +2328,25 @@ function pgDash() {
   });
   html += '</tbody></table></div></div>'  + '</div>';
 
-  gid('pg_dashboard').innerHTML = '<div style="padding:0">'    + '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 18px 12px 18px;background:var(--bg);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10">'    + '<div><h1 style="font-size:22px;font-weight:700;margin:0">' + t('nav_dashboard') + '</h1><p style="font-size:14px;color:var(--t2);margin:2px 0 0">' + t('dash_sub') + '</p></div>'    + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
-    + '<select id="dashCoFilter" onchange="pgDash()" style="padding:5px 10px;background:var(--bg3);border:1px solid var(--bd);border-radius:7px;color:var(--tx);font-size:15px;font-family:inherit;outline:none;cursor:pointer">'
+  gid('pg_dashboard').innerHTML = '<div style="padding:0">'
+    // ── 뉴스바 ──
+    + '<div class="news-bar"><span class="news-label">📢 NEWS</span><div class="news-scroll"><span class="news-text">설비투자 프로세스 관리 시스템 v2.0 — WMB Executive Control Tower</span></div><button class="news-close" onclick="this.parentElement.style.display=\'none\'">✕</button></div>'
+    // ── 헤더 ──
+    + '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10">'
+    + '<div><h1 style="font-size:22px;font-weight:700;margin:0;color:var(--tx)">' + t('nav_dashboard') + '</h1><p style="font-size:14px;color:var(--t2);margin:2px 0 0">' + t('dash_sub') + '</p></div>'
+    + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+    + '<select id="dashCoFilter" onchange="pgDash()" style="padding:6px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:15px;font-family:inherit;outline:none;cursor:pointer">'
     + '<option value="">' + t('dash_co_all') + '</option>'
     + state.companies.map(function(c){ return '<option value="' + xe(c.id) + '"' + (dashCoId===c.id?' selected':'') + '>' + xe(c.name) + '</option>'; }).join('')
-    + '</select>'    + '<div style="display:flex;align-items:center;gap:5px;padding:5px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;white-space:nowrap">'    + '<span style="font-size:16px">🏢</span><span style="font-size:13px;color:var(--t2)">' + t('dash_kpi_co') + '</span>'    + '<span style="font-size:20px;font-weight:800;color:var(--ac);margin-left:5px">' + totalCo + ' ' + t('master_sub') + '</span></div>'    + '<div style="display:flex;align-items:center;gap:5px;padding:5px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;white-space:nowrap">'    + '<span style="font-size:16px">🏭</span><span style="font-size:13px;color:var(--t2)">' + t('dash_kpi_eq') + '</span>'    + '<span style="font-size:20px;font-weight:800;color:var(--pu);margin-left:5px">' + totalEq + ' ' + t('col_eq') + '</span></div>'    + '<div style="display:flex;align-items:center;gap:5px;padding:5px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;white-space:nowrap">'    + '<span style="font-size:16px">✅</span><span style="font-size:13px;color:var(--t2)">' + t('dash_kpi_done') + '</span>'    + '<span style="font-size:20px;font-weight:800;color:var(--gr);margin-left:5px">' + doneEq + ' ' + t('col_eq') + '</span></div>'    + '<div style="display:flex;align-items:center;gap:5px;padding:5px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;white-space:nowrap">'    + '<span style="font-size:16px">⚠️</span><span style="font-size:13px;color:var(--t2)">' + t('dash_kpi_delay') + '</span>'    + '<span style="font-size:20px;font-weight:800;color:var(--re);margin-left:5px">' + delayEq + ' ' + t('col_eq') + '</span></div>'    + '<button class="btn bs bsm" onclick="pgDash()" style="font-size:14px">' + t('dash_refresh') + '</button>'    + '</div>'    + '</div>'    + html    + '</div>';
+    + '</select>'
+    + '<div class="kpi-card c1" style="padding:6px 14px;border-radius:8px;cursor:default;display:flex;align-items:center;gap:5px"><span style="font-size:16px">🏢</span><span style="font-size:13px;color:var(--tx);font-weight:600">' + t('dash_kpi_co') + '</span><span style="font-size:20px;font-weight:800;color:var(--ac);margin-left:4px">' + totalCo + '</span></div>'
+    + '<div class="kpi-card c2" style="padding:6px 14px;border-radius:8px;cursor:default;display:flex;align-items:center;gap:5px"><span style="font-size:16px">🏭</span><span style="font-size:13px;color:var(--tx);font-weight:600">' + t('dash_kpi_eq') + '</span><span style="font-size:20px;font-weight:800;color:var(--pu);margin-left:4px">' + totalEq + '</span></div>'
+    + '<div class="kpi-card c2" style="padding:6px 14px;border-radius:8px;cursor:default;display:flex;align-items:center;gap:5px"><span style="font-size:16px">✅</span><span style="font-size:13px;color:var(--tx);font-weight:600">' + t('dash_kpi_done') + '</span><span style="font-size:20px;font-weight:800;color:var(--gr);margin-left:4px">' + doneEq + '</span></div>'
+    + '<div class="kpi-card c5" style="padding:6px 14px;border-radius:8px;cursor:default;display:flex;align-items:center;gap:5px"><span style="font-size:16px">⚠️</span><span style="font-size:13px;color:var(--tx);font-weight:600">' + t('dash_kpi_delay') + '</span><span style="font-size:20px;font-weight:800;color:var(--re);margin-left:4px">' + delayEq + '</span></div>'
+    + '<button class="btn bs bsm" onclick="pgDash()" style="font-size:14px">' + t('dash_refresh') + '</button>'
+    + '<button class="theme-toggle" onclick="toggleTheme()" title="테마 전환">' + (document.documentElement.getAttribute('data-theme')==='dark'?'☀️':'🌙') + '</button>'
+    + '</div></div>'
+    + html + '</div>';
 }
 
 function mkDashStat(label, val, sub, color) {
@@ -2319,9 +2410,9 @@ function pgMaster() {
 
   /* ── 상단 3-탭 바 ── */
   var topTabs = '<div style="display:flex;gap:0;margin-bottom:16px;border-bottom:2px solid var(--bd)">'
-    + '<button class="btn' + (_mTab==='invest'?' bp':' bs') + '" style="border-radius:8px 8px 0 0;border-bottom:none;min-width:160px;font-size:14px;font-weight:600" onclick="_switchMTab(\'invest\')">📋 설비투자프로세스</button>'
-    + '<button class="btn' + (_mTab==='gong'?' bp':' bs') + '" style="border-radius:8px 8px 0 0;border-bottom:none;min-width:140px;font-size:14px;font-weight:600" onclick="_switchMTab(\'gong\')">⚙️ 공정Master</button>'
-    + '<button class="btn' + (_mTab==='vendor'?' bp':' bs') + '" style="border-radius:8px 8px 0 0;border-bottom:none;min-width:140px;font-size:14px;font-weight:600" onclick="_switchMTab(\'vendor\')">🏭 업체Master</button>'
+    + '<button class="btn' + (_mTab==='invest'?' bp':' bs') + '" style="border-radius:8px 8px 0 0;border-bottom:none;min-width:160px;font-size:16px;font-weight:600" onclick="_switchMTab(\'invest\')">📋 설비투자프로세스</button>'
+    + '<button class="btn' + (_mTab==='gong'?' bp':' bs') + '" style="border-radius:8px 8px 0 0;border-bottom:none;min-width:140px;font-size:16px;font-weight:600" onclick="_switchMTab(\'gong\')">⚙️ 공정Master</button>'
+    + '<button class="btn' + (_mTab==='vendor'?' bp':' bs') + '" style="border-radius:8px 8px 0 0;border-bottom:none;min-width:140px;font-size:16px;font-weight:600" onclick="_switchMTab(\'vendor\')">🏭 업체Master</button>'
     + '</div>';
 
   if (_mTab === 'gong') { _pgMasterGong(canE, topTabs); return; }
