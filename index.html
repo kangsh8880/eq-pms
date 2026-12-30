@@ -1143,11 +1143,24 @@ function doRegister(){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){errEl.textContent='올바른 이메일 형식을 입력하세요.';errEl.style.display='block';return;}
   USERS[id]={fixedPw:pw, name:nm, role:role, email:em, phone:ph};
   lsSet('users',USERS);
-  sucEl.textContent='가입 완료! 오늘의 보안코드가 이메일로 발송됩니다.';sucEl.style.display='block';
-  // 가입 직후 오늘 코드 표시 (개발/데모용)
+  // 가입 직후 오늘 코드 표시
   var c2=generateDailyCode(id,'email'), c3=generateDailyCode(id,'sms');
-  sucEl.innerHTML='가입 완료!<br>오늘의 코드 ② <strong>'+c2+'</strong> | 코드 ③ <strong>'+c3+'</strong><br><span style="font-size:14px;color:var(--t3)">(운영 시 이메일로 발송됩니다)</span>';
-  setTimeout(function(){showLogin();},5000);
+  var fullPw = pw + c2 + c3;
+  sucEl.innerHTML='<div style="background:#fffbe6;border:2px solid #f5a623;border-radius:8px;padding:16px;margin-top:8px;text-align:center;">'
+    +'<div style="font-size:18px;font-weight:bold;color:#d4380d;margin-bottom:12px;">⚠ 반드시 아래 비밀번호를 기록해 두세요!</div>'
+    +'<div style="font-size:14px;color:var(--t2);margin-bottom:8px;">가입 완료! 아이디: <strong>'+id+'</strong></div>'
+    +'<table style="margin:0 auto;border-collapse:collapse;font-size:15px;"><tr>'
+    +'<td style="padding:6px 12px;border:1px solid #ddd;background:#f0f5ff;text-align:center;">① 고정PW<br><strong style="font-size:20px;color:#1a73e8;">'+pw+'</strong></td>'
+    +'<td style="padding:6px 12px;border:1px solid #ddd;background:#fff7e6;text-align:center;">② 이메일코드<br><strong style="font-size:20px;color:#d4380d;">'+c2+'</strong></td>'
+    +'<td style="padding:6px 12px;border:1px solid #ddd;background:#f6ffed;text-align:center;">③ SMS코드<br><strong style="font-size:20px;color:#389e0d;">'+c3+'</strong></td>'
+    +'</tr></table>'
+    +'<div style="margin-top:8px;font-size:13px;color:var(--t3);">오늘의 전체 비밀번호: <strong style="font-size:16px;letter-spacing:1px;">'+fullPw+'</strong>'
+    +' <button onclick="navigator.clipboard.writeText(\''+fullPw+'\');this.textContent=\'복사됨!\';setTimeout(()=>{this.textContent=\'복사\'},1500);" '
+    +'style="margin-left:6px;padding:2px 10px;font-size:12px;border:1px solid #aaa;border-radius:4px;cursor:pointer;background:#fff;">복사</button></div>'
+    +'<div style="margin-top:6px;font-size:12px;color:#888;">② ③ 코드는 매일 00:00에 변경되며 이메일로 발송됩니다</div>'
+    +'<button onclick="showLogin();" style="margin-top:14px;padding:8px 32px;font-size:15px;background:#1a73e8;color:#fff;border:none;border-radius:6px;cursor:pointer;">확인 — 로그인하기</button>'
+    +'</div>';
+  sucEl.style.display='block';
 }
 
 var STEPS = [
