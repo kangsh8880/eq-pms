@@ -2330,7 +2330,7 @@ function pgDash() {
 
   gid('pg_dashboard').innerHTML = '<div style="padding:0">'
     // ── 뉴스바 ──
-    + '<div class="news-bar"><span class="news-label">📢 NEWS</span><div class="news-scroll"><span class="news-text">설비투자 프로세스 관리 시스템 v2.0 — WMB Executive Control Tower</span></div><button class="news-close" onclick="this.parentElement.style.display=\'none\'">✕</button></div>'
+    + '<div class="news-bar" id="dashNewsBar"><span class="news-label">📢 NEWS</span><div class="news-scroll"><span class="news-text">설비투자 프로세스 관리 시스템 v2.0 — WMB Executive Control Tower</span></div><button class="news-close" onclick="var nb=gid(\'dashNewsBar\');nb.style.display=\'none\';var tb=gid(\'newsToggleBtn\');if(tb)tb.style.display=\'inline-flex\'">✕</button></div>'
     // ── 헤더 ──
     + '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10">'
     + '<div><h1 style="font-size:22px;font-weight:700;margin:0;color:var(--tx)">' + t('nav_dashboard') + '</h1><p style="font-size:14px;color:var(--t2);margin:2px 0 0">' + t('dash_sub') + '</p></div>'
@@ -2344,6 +2344,7 @@ function pgDash() {
     + '<div class="kpi-card c2" style="padding:6px 14px;border-radius:8px;cursor:default;display:flex;align-items:center;gap:5px"><span style="font-size:16px">✅</span><span style="font-size:13px;color:var(--tx);font-weight:600">' + t('dash_kpi_done') + '</span><span style="font-size:20px;font-weight:800;color:var(--gr);margin-left:4px">' + doneEq + '</span></div>'
     + '<div class="kpi-card c5" style="padding:6px 14px;border-radius:8px;cursor:default;display:flex;align-items:center;gap:5px"><span style="font-size:16px">⚠️</span><span style="font-size:13px;color:var(--tx);font-weight:600">' + t('dash_kpi_delay') + '</span><span style="font-size:20px;font-weight:800;color:var(--re);margin-left:4px">' + delayEq + '</span></div>'
     + '<button class="btn bs bsm" onclick="pgDash()" style="font-size:14px">' + t('dash_refresh') + '</button>'
+    + '<button id="newsToggleBtn" class="btn bs bsm" onclick="var nb=gid(\'dashNewsBar\');nb.style.display=\'flex\';this.style.display=\'none\'" style="font-size:14px;display:none" title="뉴스바 열기">📢</button>'
     + '</div></div>'
     + html + '</div>';
 }
