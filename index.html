@@ -980,7 +980,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
         <button id="lang_vi" onclick="setLang('vi')" style="padding:2px 7px;border:1px solid var(--bd);border-radius:4px;background:transparent;color:var(--t2);font-size:12px;font-weight:700;cursor:pointer">VI</button>
       </div>
       <button id="themeBtn" onclick="toggleTheme()" title="테마 전환" style="width:30px;height:18px;border-radius:9px;border:1px solid var(--bd);background:var(--bg3);cursor:pointer;position:relative;flex-shrink:0;margin-right:6px"></button>
-      <div class="ubadge"><div class="udot"></div><span id="uNm">-</span><span class="urole" id="uRl">-</span></div>
+      <div class="ubadge" onclick="showProfileEdit()" style="cursor:pointer" title="개인정보 변경"><div class="udot"></div><span id="uNm">-</span><span class="urole" id="uRl">-</span></div>
       <button class="lout" onclick="doLogout()" data-i18n="logout">로그아웃</button>
     </div>
     <button class="hbg-btn" id="hbgBtn" onclick="toggleDrawer()" aria-label="메뉴">
@@ -1002,7 +1002,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
       <button class="mob-nb" data-mp="company"   onclick="mobNavTo('company')"><span data-i18n="nav_company">🏢 기업 관리</span></button>
     </nav>
     <div class="mob-drawer-ftr">
-      <div class="mob-user">
+      <div class="mob-user" onclick="closeDrawer();showProfileEdit();" style="cursor:pointer" title="개인정보 변경">
         <div class="udot2"></div>
         <div class="mob-user-info">
           <div class="mob-user-nm" id="mobUNm">-</div>
@@ -1449,6 +1449,59 @@ function doLogout() {
   gid('loginPw3').value = '';
 }
 
+/* ── 프로필 편집 팝업 ─────────────────────────── */
+function showProfileEdit(){
+  if(!state.curUser) return;
+  var uid=state.curUser.id, u=USERS[uid];
+  if(!u) return;
+  var ov=document.createElement('div');
+  ov.id='profileOverlay';
+  ov.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:10000;display:flex;align-items:center;justify-content:center;';
+  var pop=document.createElement('div');
+  pop.style.cssText='background:var(--bg);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.25);padding:28px 32px;min-width:360px;max-width:440px;width:90%;position:relative;';
+  pop.innerHTML='<div style="font-size:18px;font-weight:700;color:var(--t1);margin-bottom:20px;">👤 개인정보 변경</div>'
+    +'<div style="font-size:13px;color:var(--t3);margin-bottom:16px;">아이디: <strong style="color:var(--t1);">'+uid+'</strong> &nbsp;|&nbsp; 역할: <strong style="color:var(--t1);">'+u.role+'</strong></div>'
+    +'<table style="width:100%;border-collapse:collapse;">'
+    +'<tr><td style="padding:8px 0;font-size:14px;color:var(--t2);width:100px;">이름</td>'
+    +'<td><input id="profName" value="'+_escH(u.name)+'" style="width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;background:var(--bg2);color:var(--t1);box-sizing:border-box;"></td></tr>'
+    +'<tr><td style="padding:8px 0;font-size:14px;color:var(--t2);">이메일</td>'
+    +'<td><input id="profEmail" type="email" value="'+_escH(u.email||'')+'" style="width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;background:var(--bg2);color:var(--t1);box-sizing:border-box;"></td></tr>'
+    +'<tr><td style="padding:8px 0;font-size:14px;color:var(--t2);">전화번호</td>'
+    +'<td><input id="profPhone" value="'+_escH(u.phone||'')+'" placeholder="010-xxxx-xxxx" style="width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;background:var(--bg2);color:var(--t1);box-sizing:border-box;"></td></tr>'
+    +'<tr><td style="padding:8px 0;font-size:14px;color:var(--t2);">① 고정PW</td>'
+    +'<td><input id="profPw" value="'+_escH(u.fixedPw)+'" maxlength="3" style="width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:14px;background:var(--bg2);color:var(--t1);box-sizing:border-box;">'
+    +'<div style="font-size:11px;color:var(--t3);margin-top:2px;">영문자 3자리 (a-z, A-Z)</div></td></tr>'
+    +'</table>'
+    +'<div id="profErr" style="display:none;color:#cc0000;font-size:13px;margin-top:8px;"></div>'
+    +'<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;">'
+    +'<button onclick="closeProfileEdit()" style="padding:8px 20px;border:1px solid var(--bd);border-radius:6px;background:var(--bg2);color:var(--t2);font-size:14px;cursor:pointer;">취소</button>'
+    +'<button onclick="saveProfile()" style="padding:8px 20px;border:none;border-radius:6px;background:#1a73e8;color:#fff;font-size:14px;font-weight:600;cursor:pointer;">저장</button>'
+    +'</div>';
+  ov.appendChild(pop);
+  ov.addEventListener('click',function(e){if(e.target===ov)closeProfileEdit();});
+  document.body.appendChild(ov);
+}
+function _escH(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function closeProfileEdit(){var o=gid('profileOverlay');if(o)o.remove();}
+function saveProfile(){
+  var uid=state.curUser.id, u=USERS[uid];
+  var nm=gid('profName').value.trim();
+  var em=gid('profEmail').value.trim();
+  var ph=gid('profPhone').value.trim();
+  var pw=gid('profPw').value.trim();
+  var errEl=gid('profErr');
+  if(!nm){errEl.textContent='이름을 입력하세요.';errEl.style.display='block';return;}
+  if(!em||em.indexOf('@')<1){errEl.textContent='올바른 이메일 주소를 입력하세요.';errEl.style.display='block';return;}
+  if(pw.length!==3||!/^[a-zA-Z]{3}$/.test(pw)){errEl.textContent='① 고정PW는 영문자 3자리여야 합니다.';errEl.style.display='block';return;}
+  u.name=nm; u.email=em; u.phone=ph; u.fixedPw=pw;
+  USERS[uid]=u;
+  lsSet('users',USERS);
+  state.curUser.name=nm;
+  gid('uNm').textContent=nm;
+  var mn=gid('mobUNm');if(mn)mn.textContent=nm;
+  closeProfileEdit();
+  toast('저장 완료','개인정보가 변경되었습니다.','success');
+}
 
 /* ── 다국어 + 테마 ─────────────────────────── */
 var _lang = localStorage.getItem('eq_lang') || 'ko';
