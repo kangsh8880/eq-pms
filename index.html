@@ -3535,13 +3535,13 @@ function pgDetail() {
   gid('pg_detail').innerHTML =
     // 상단 sticky 블록 전체 (필터바 + 설비정보 + 스텝바 함께 고정)
     '<div id="dtStickyHeader" style="position:sticky;top:0;z-index:10;background:var(--bg2);border-bottom:2px solid var(--bd)">'    + '<div style="background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
-    + '<h1 style="font-size:25px;font-weight:700;margin:0;white-space:nowrap">' + t('nav_detail') + '</h1>'
-    + '<span style="font-size:21px;color:var(--t2)">' + t('detail_select_co') + '</span>'
-    + '<select id="dtCoSel" onchange="_dtLoadCo()" style="padding:5px 10px;background:var(--bg3);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-size:21px;font-family:inherit;outline:none">'
+    + '<h1 style="font-size:22px;font-weight:700;margin:0;white-space:nowrap">' + t('nav_detail') + '</h1>'
+    + '<span style="font-size:15px;color:var(--t2)">' + t('detail_select_co') + '</span>'
+    + '<select id="dtCoSel" onchange="_dtLoadCo()" style="padding:6px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:15px;font-family:inherit;outline:none">'
     + '<option value="">' + t('setup_select_co') + '</option>' + coOpts
     + '</select>'
-    + '<span style="font-size:21px;color:var(--t2)">' + t('detail_select_eq') + '</span>'
-    + '<select id="dtEqSel" onchange="_dtLoadEq()" style="padding:5px 10px;background:var(--bg3);border:1px solid var(--bd);border-radius:6px;color:var(--tx);font-size:21px;font-family:inherit;outline:none"><option value="">— 선택 —</option></select>'
+    + '<span style="font-size:15px;color:var(--t2)">' + t('detail_select_eq') + '</span>'
+    + '<select id="dtEqSel" onchange="_dtLoadEq()" style="padding:6px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-size:15px;font-family:inherit;outline:none"><option value="">— 선택 —</option></select>'
     + (canEdit() ? '<button class="btn bp bsm" id="dtEqAddBtn" onclick="_dtAddEq()" style="margin-left:6px" title="설비 추가">➕ 설비추가</button>'
       + '<button class="btn bsm" id="dtEqEditBtn" onclick="_dtEditEq()" style="margin-left:4px;display:none" title="설비 수정">✏️</button>'
       + '<button class="btn bsm" id="dtEqDelBtn" onclick="_dtDelEq()" style="margin-left:2px;display:none" title="설비 삭제">🗑️</button>' : '')
