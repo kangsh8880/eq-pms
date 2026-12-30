@@ -16,7 +16,7 @@
   --or:#f0883e;--re:#f85149;--pu:#bc8cff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);height:100vh;overflow:hidden;font-size:16px;line-height:1.6}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);height:100vh;overflow:hidden;font-size:18px;line-height:1.6}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
@@ -54,10 +54,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 /* APP */
 #app{display:none;flex-direction:column;height:100vh;overflow:hidden;position:relative}
 .hdr{background:var(--bg2);border-bottom:1px solid var(--bd);padding:0 24px;display:flex;align-items:center;gap:10px;height:56px;position:sticky;top:0;z-index:200;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.hdr-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-shrink:0}
+.hdr-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;flex-shrink:0}
 .hdr-logo .ico{width:28px;height:28px;background:linear-gradient(135deg,#0969da,#1a7f37);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 6px rgba(9,105,218,.25)}
 .hnav{display:flex;gap:3px;flex:1;margin-left:8px}
-.nb{padding:7px 14px;border-radius:8px;border:none;background:transparent;color:var(--t2);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;letter-spacing:-.2px}
+.nb{padding:7px 14px;border-radius:8px;border:none;background:transparent;color:var(--t2);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;letter-spacing:-.2px}
 .nb:hover{background:var(--bg3);color:var(--tx)}
 .nb.active{background:rgba(9,105,218,.08);color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
 .hr{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -72,7 +72,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 .main{padding:0;max-width:100%;margin:0;flex:1 1 0;min-height:0;overflow:hidden}
 #pg_master,#pg_setup,#pg_detail,#pg_company{padding:20px 24px}
 .ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
-.pt{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.pt{font-size:22px;font-weight:700;letter-spacing:-.3px}
 .ps{font-size:14px;color:var(--t2);margin-top:2px}
 
 /* STATS */
@@ -80,7 +80,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 .sc{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:20px 22px;transition:box-shadow .2s,border-color .2s}
 .sc:hover{box-shadow:0 4px 12px rgba(0,0,0,.08);border-color:var(--ac)}
 .sl{font-size:14px;color:var(--t2);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
-.sv{font-size:32px;font-weight:700;font-family:'Segoe UI',system-ui,monospace}
+.sv{font-size:34px;font-weight:700;font-family:'Segoe UI',system-ui,monospace}
 .ss{font-size:13px;color:var(--t3);margin-top:3px}
 
 /* STEP BAR */
@@ -105,9 +105,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 /* TABLE */
 .tw{overflow-x:auto;border-radius:10px;border:1px solid var(--bd);box-shadow:0 1px 3px rgba(0,0,0,.04)}
 .m-scroll-body .tw{border:none;border-radius:0;box-shadow:none}
-.tbl{width:100%;border-collapse:collapse;table-layout:fixed;word-break:break-all;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed;word-break:break-all;font-size:16px}
 .tbl thead tr{background:var(--bg3);border-bottom:1px solid var(--bd)}
-.tbl th{padding:10px 14px;text-align:left;font-weight:600;color:var(--t2);font-size:13px;white-space:nowrap;border-right:1px solid var(--bd2);text-transform:uppercase;letter-spacing:.3px}
+.tbl th{padding:10px 14px;text-align:left;font-weight:600;color:var(--t2);font-size:14px;white-space:nowrap;border-right:1px solid var(--bd2);text-transform:uppercase;letter-spacing:.3px}
 .tbl th:last-child{border-right:none}
 .tbl tbody tr{border-bottom:1px solid var(--bd2);transition:background .15s}
 .tbl tbody tr:last-child{border-bottom:none}
@@ -217,22 +217,28 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 .fdln{flex:1;height:1px;background:var(--bd)}
 .fdlb{font-size:15px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:1px}
 
-/* ── 11단계 파이프라인 흐름도 ── */
+/* ── 11단계 파이프라인 노선도 ── */
 .pipeline-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;margin-bottom:14px;overflow:hidden}
-.pipeline-hdr{padding:12px 16px;border-bottom:1px solid var(--bd);font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
-.pipeline-flow{display:flex;align-items:stretch;padding:16px 12px;gap:0;overflow-x:auto}
-.pipe-step{flex:1;min-width:80px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
-.pipe-node{width:100%;padding:10px 4px 8px;background:var(--bg3);border:2px solid var(--bd);border-radius:10px;transition:all .2s;cursor:default;position:relative}
-.pipe-node.active{border-color:var(--ac);background:rgba(88,166,255,.08)}
-.pipe-node.done{border-color:var(--gr);background:rgba(63,185,80,.08)}
-.pipe-node.delayed{border-color:var(--re);background:rgba(248,81,73,.08)}
-.pipe-num{font-size:11px;font-weight:700;color:var(--t3);margin-bottom:2px}
-.pipe-icon{font-size:18px;margin-bottom:2px}
-.pipe-name{font-size:13px;font-weight:600;color:var(--tx);line-height:1.3;word-break:keep-all}
-.pipe-cnt{font-size:18px;font-weight:800;margin-top:4px}
-.pipe-sub{font-size:10px;color:var(--t3)}
-.pipe-arrow{display:flex;align-items:center;justify-content:center;width:20px;flex-shrink:0;color:var(--t3);font-size:16px}
-.pipe-bar{width:80%;height:4px;background:var(--bg);border-radius:2px;margin-top:4px;overflow:hidden}
+.pipeline-hdr{padding:14px 20px;border-bottom:1px solid var(--bd);font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pipeline-flow{display:flex;align-items:flex-start;padding:28px 16px 20px;overflow-x:auto;position:relative}
+.pipe-step{flex:1;min-width:90px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+/* 노선도 원형 노드 */
+.pipe-circle{width:56px;height:56px;border-radius:50%;border:3px solid var(--bd);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:24px;position:relative;z-index:2;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pipe-circle.active{border-color:var(--ac);background:rgba(88,166,255,.12);box-shadow:0 0 0 4px rgba(88,166,255,.15),0 2px 8px rgba(0,0,0,.08)}
+.pipe-circle.done{border-color:var(--gr);background:rgba(63,185,80,.12);box-shadow:0 0 0 4px rgba(63,185,80,.15),0 2px 8px rgba(0,0,0,.08)}
+.pipe-circle.delayed{border-color:var(--re);background:rgba(248,81,73,.12);box-shadow:0 0 0 4px rgba(248,81,73,.15),0 2px 8px rgba(0,0,0,.08)}
+/* 노선도 연결선 */
+.pipe-line{position:absolute;top:28px;left:50%;right:-50%;height:3px;background:var(--bd);z-index:1}
+.pipe-line.done-line{background:var(--gr)}
+.pipe-line.active-line{background:var(--ac)}
+.pipe-line.delayed-line{background:var(--re)}
+.pipe-step:last-child .pipe-line{display:none}
+/* 노드 하단 텍스트 */
+.pipe-num{font-size:12px;font-weight:700;color:var(--t3);margin-top:8px;letter-spacing:.5px}
+.pipe-name{font-size:15px;font-weight:700;color:var(--tx);line-height:1.3;word-break:keep-all;margin-top:2px}
+.pipe-cnt{font-size:22px;font-weight:800;margin-top:4px}
+.pipe-sub{font-size:13px;color:var(--t3);margin-top:2px}
+.pipe-bar{width:70%;height:4px;background:var(--bg);border-radius:2px;margin-top:4px;overflow:hidden}
 .pipe-bar-fill{height:100%;border-radius:2px;transition:width .4s ease}
 
 /* HIGHLIGHT */
@@ -499,13 +505,14 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
     height: calc(100vh - 90px);
   }
 
-  /* 파이프라인 모바일 */
-  .pipeline-flow { flex-wrap: wrap; gap: 4px; padding: 10px 8px; }
-  .pipe-step { min-width: 60px; flex: 0 0 calc(33.3% - 16px); }
-  .pipe-arrow { width: 14px; font-size: 12px; }
-  .pipe-name { font-size: 10px; }
-  .pipe-cnt { font-size: 14px; }
-  .pipe-node { padding: 6px 2px 5px; }
+  /* 파이프라인 노선도 모바일 */
+  .pipeline-flow { flex-wrap: wrap; gap: 0; padding: 16px 8px 12px; }
+  .pipe-step { min-width: 70px; flex: 0 0 calc(33.3% - 8px); margin-bottom: 16px; }
+  .pipe-circle { width: 40px; height: 40px; font-size: 18px; border-width: 2px; }
+  .pipe-line { display: none; }
+  .pipe-name { font-size: 11px; }
+  .pipe-cnt { font-size: 15px; }
+  .pipe-num { font-size: 9px; }
 
   /* 통계카드: 2열→1열 */
   .sg4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -914,7 +921,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 [data-theme="light"] #loginScreen{background:linear-gradient(145deg,#e6ecf2 0%,#f8f9fb 40%,#edf1f6 100%)}
 [data-theme="light"] .hdr{box-shadow:0 1px 4px rgba(0,0,0,.08)}
 [data-theme="light"] .card{box-shadow:0 1px 4px rgba(0,0,0,.05)}
-[data-theme="light"] .pipe-node{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+[data-theme="light"] .pipe-circle{box-shadow:0 2px 8px rgba(0,0,0,.08)}
 [data-theme="light"] .lbox{box-shadow:0 20px 60px rgba(0,0,0,.12)}
 .lang-btn.active,.lang-btn:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
 
@@ -2061,22 +2068,22 @@ function pgDash() {
   var pipeHtml = '<div class="pipeline-wrap">'
     + '<div class="pipeline-hdr">🔄 설비투자 11단계 프로세스 흐름</div>'
     + '<div class="pipeline-flow">';
+  var icons = ['📋','📐','🔍','📝','⚙️','🧪','🚚','🔧','⚡','✅','🏭'];
   pipeSteps.forEach(function(ps,i){
     var pct = ps.total>0 ? Math.round(ps.done/ps.total*100) : 0;
     var cls = ps.delayed>0 ? 'delayed' : ps.done===ps.total && ps.total>0 ? 'done' : ps.done>0||ps.inProg>0 ? 'active' : '';
     var col = ps.delayed>0 ? 'var(--re)' : ps.done===ps.total && ps.total>0 ? 'var(--gr)' : ps.done>0 ? 'var(--ac)' : 'var(--t3)';
     var barCol = ps.delayed>0 ? 'var(--re)' : pct===100 ? 'var(--gr)' : 'var(--ac)';
-    var icons = ['📋','📐','🔍','📝','⚙️','🧪','🚚','🔧','⚡','✅','🏭'];
-    if(i>0) pipeHtml += '<div class="pipe-arrow">➜</div>';
+    var lineCls = ps.delayed>0 ? 'delayed-line' : ps.done===ps.total && ps.total>0 ? 'done-line' : ps.done>0||ps.inProg>0 ? 'active-line' : '';
     pipeHtml += '<div class="pipe-step">'
-      + '<div class="pipe-node '+cls+'">'
+      + (i < pipeSteps.length-1 ? '<div class="pipe-line '+lineCls+'"></div>' : '')
+      + '<div class="pipe-circle '+cls+'">'+(icons[i]||'📌')+'</div>'
       + '<div class="pipe-num">STEP '+(i+1)+'</div>'
-      + '<div class="pipe-icon">'+(icons[i]||'📌')+'</div>'
       + '<div class="pipe-name">'+xe(ps.name)+'</div>'
-      + '<div class="pipe-cnt" style="color:'+col+'">'+ps.done+'<span style="font-size:12px;color:var(--t3);font-weight:400">/'+ps.total+'</span></div>'
+      + '<div class="pipe-cnt" style="color:'+col+'">'+ps.done+'<span style="font-size:13px;color:var(--t3);font-weight:400">/'+ps.total+'</span></div>'
       + '<div class="pipe-bar"><div class="pipe-bar-fill" style="width:'+pct+'%;background:'+barCol+'"></div></div>'
       + (ps.delayed>0 ? '<div class="pipe-sub" style="color:var(--re)">⚠'+ps.delayed+'건 지연</div>' : '<div class="pipe-sub">'+pct+'%</div>')
-      + '</div></div>';
+      + '</div>';
   });
   pipeHtml += '</div></div>';
 
