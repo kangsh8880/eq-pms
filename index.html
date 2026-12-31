@@ -252,7 +252,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 .dtwin-wrap svg{display:block;min-width:700px}
 .dtwin-node{cursor:pointer;transition:opacity .15s}
 .dtwin-node:hover{opacity:.85}
-.dtwin-legend{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px;flex-wrap:wrap}
+.dtwin-legend{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;flex-wrap:nowrap}
 .dtwin-legend span{color:#e2e8f0;font-size:11px}
 .dtwin-badge{color:#475569;font-size:10px;text-align:center;margin-top:4px}
 @keyframes flowDash{to{stroke-dashoffset:-16}}
@@ -2265,7 +2265,7 @@ function pgDash() {
   // ── 디지털 트윈 파이프라인 (SVG) ──
   _dtwinSteps = pipeSteps;
   function lgDot(id,c1,c2){return '<svg width="10" height="10" viewBox="0 0 10 10"><defs><radialGradient id="lg_'+id+'" cx="35%" cy="30%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></radialGradient></defs><circle cx="5" cy="5" r="4.5" fill="url(#lg_'+id+')"/></svg>';}
-  var legendHtml = '<div class="dtwin-legend" style="flex-wrap:nowrap;gap:12px;margin-top:8px">'
+  var legendHtml = '<div class="dtwin-legend">'
     + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('r','#ff9999','#991b1b')+'<span style="font-size:10px">지연</span></div>'
     + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('y','#fde68a','#92400e')+'<span style="font-size:10px">진행중</span></div>'
     + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('g','#86efac','#064e3b')+'<span style="font-size:10px">완료</span></div>'
