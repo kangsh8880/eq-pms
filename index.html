@@ -253,7 +253,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 .dtwin-node{cursor:pointer;transition:opacity .15s}
 .dtwin-node:hover{opacity:.85}
 .dtwin-legend{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;flex-wrap:nowrap}
-.dtwin-legend span{color:#e2e8f0;font-size:11px}
+.dtwin-legend span{color:#e2e8f0;font-size:20px}
 .dtwin-badge{color:#475569;font-size:10px;text-align:center;margin-top:4px}
 @keyframes flowDash{to{stroke-dashoffset:-16}}
 .pipeline-hdr{padding:14px 20px;border-bottom:1px solid var(--bd);font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -1214,9 +1214,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 /* ── 디지털 트윈 SVG 렌더링 ── */
 function buildDigitalTwinSVG(pipeSteps) {
   var n = pipeSteps.length;
-  var gap = 60, r = 16, padL = 40, padR = 40, padT = 28, padB = 50;
+  var gap = 60, r = 13, padL = 40, padR = 40, padT = 24, padB = 44;
   var svgW = padL + (n - 1) * gap + padR;
-  var cy = padT + 36; // sphere center Y (name above, counts below)
+  var cy = padT + 30; // sphere center Y (name above, counts below)
   // status colors: [highlight, mid, dark]
   var colors = {
     delayed: ['#ff9999','#f87171','#991b1b'],
@@ -1237,7 +1237,7 @@ function buildDigitalTwinSVG(pipeSteps) {
     var c = colors[k];
     defs += '<radialGradient id="dg_'+k+'" cx="35%" cy="30%"><stop offset="0%" stop-color="'+c[0]+'"/><stop offset="60%" stop-color="'+c[1]+'"/><stop offset="100%" stop-color="'+c[2]+'"/></radialGradient>';
   });
-  defs += '<marker id="dt_ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#94a3b8"/></marker>';
+  defs += '<marker id="dt_ah" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L6,2.5 L0,5" fill="#94a3b8"/></marker>';
   defs += '<filter id="dt_gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
   var svg = '<svg width="100%" viewBox="0 0 '+svgW+' '+(cy+r+50)+'" xmlns="http://www.w3.org/2000/svg"><defs>'+defs+'</defs>';
   // arrows between nodes
@@ -1249,9 +1249,9 @@ function buildDigitalTwinSVG(pipeSteps) {
     var completed = (st === 'done' || st === 'active' || st === 'delayed');
     if (completed) {
       var arrowCol = st === 'delayed' ? '#f87171' : st === 'done' ? '#34d399' : '#60a5fa';
-      svg += '<line x1="'+x1+'" y1="'+cy+'" x2="'+x2+'" y2="'+cy+'" stroke="'+arrowCol+'" stroke-width="2.5" marker-end="url(#dt_ah)"/>';
+      svg += '<line x1="'+x1+'" y1="'+cy+'" x2="'+x2+'" y2="'+cy+'" stroke="'+arrowCol+'" stroke-width="2" marker-end="url(#dt_ah)"/>';
     } else {
-      svg += '<line x1="'+x1+'" y1="'+cy+'" x2="'+x2+'" y2="'+cy+'" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" style="animation:flowDash 1.5s linear infinite" marker-end="url(#dt_ah)"/>';
+      svg += '<line x1="'+x1+'" y1="'+cy+'" x2="'+x2+'" y2="'+cy+'" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 3" style="animation:flowDash 1.5s linear infinite" marker-end="url(#dt_ah)"/>';
     }
   }
   // nodes
@@ -1259,12 +1259,12 @@ function buildDigitalTwinSVG(pipeSteps) {
     var cx = padL + i * gap;
     var st = getStatus(ps);
     var isActive = (st !== 'idle');
-    var nodeR = isActive ? r : r - 2;
+    var nodeR = isActive ? r : r - 1;
     var nameCol = isActive ? '#e2e8f0' : '#94a3b8';
     var cntCol = st === 'delayed' ? '#f87171' : st === 'done' ? '#34d399' : st === 'active' ? '#60a5fa' : '#64748b';
     var numStr = (i+1 < 10 ? '0' : '') + (i+1);
     // name label above
-    svg += '<text x="'+cx+'" y="'+(cy-r-8)+'" text-anchor="middle" fill="'+nameCol+'" font-size="11" font-weight="600">'+xe(ps.name)+'</text>';
+    svg += '<text x="'+cx+'" y="'+(cy-r-6)+'" text-anchor="middle" fill="'+nameCol+'" font-size="10" font-weight="600">'+xe(ps.name)+'</text>';
     // sphere with glow
     if (isActive) {
       svg += '<g class="dtwin-node" filter="url(#dt_gl)" onclick="showPipeDetail('+i+',_dtwinSteps['+i+'])">';
@@ -1273,9 +1273,9 @@ function buildDigitalTwinSVG(pipeSteps) {
     }
     svg += '<circle cx="'+cx+'" cy="'+cy+'" r="'+nodeR+'" fill="url(#dg_'+st+')"/>';
     // 3D highlight
-    svg += '<circle cx="'+(cx-5)+'" cy="'+(cy-5)+'" r="'+(nodeR*0.2)+'" fill="white" opacity="0.25"/>';
+    svg += '<circle cx="'+(cx-4)+'" cy="'+(cy-4)+'" r="'+(nodeR*0.2)+'" fill="white" opacity="0.25"/>';
     // number inside
-    svg += '<text x="'+cx+'" y="'+cy+'" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" dominant-baseline="central">'+numStr+'</text>';
+    svg += '<text x="'+cx+'" y="'+cy+'" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" dominant-baseline="central">'+numStr+'</text>';
     svg += '</g>';
     // count below
     svg += '<text x="'+cx+'" y="'+(cy+r+16)+'" text-anchor="middle" fill="'+cntCol+'" font-size="10" font-weight="600">'+ps.done+'/'+ps.total+'</text>';
@@ -2264,15 +2264,15 @@ function pgDash() {
 
   // ── 디지털 트윈 파이프라인 (SVG) ──
   _dtwinSteps = pipeSteps;
-  function lgDot(id,c1,c2){return '<svg width="10" height="10" viewBox="0 0 10 10"><defs><radialGradient id="lg_'+id+'" cx="35%" cy="30%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></radialGradient></defs><circle cx="5" cy="5" r="4.5" fill="url(#lg_'+id+')"/></svg>';}
+  function lgDot(id,c1,c2){return '<svg width="16" height="16" viewBox="0 0 16 16"><defs><radialGradient id="lg_'+id+'" cx="35%" cy="30%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></radialGradient></defs><circle cx="8" cy="8" r="7" fill="url(#lg_'+id+')"/></svg>';}
   var legendHtml = '<div class="dtwin-legend">'
-    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('r','#ff9999','#991b1b')+'<span style="font-size:10px">지연</span></div>'
-    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('y','#fde68a','#92400e')+'<span style="font-size:10px">진행중</span></div>'
-    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('g','#86efac','#064e3b')+'<span style="font-size:10px">완료</span></div>'
-    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('b','#93c5fd','#1e3a8a')+'<span style="font-size:10px">처리중</span></div>'
-    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('x','#94a3b8','#1e293b')+'<span style="font-size:10px">미착수</span></div>'
-    + '<div style="display:flex;align-items:center;gap:3px"><svg width="20" height="6" viewBox="0 0 20 6"><line x1="0" y1="3" x2="16" y2="3" stroke="#e2e8f0" stroke-width="2"/><polygon points="16,1 20,3 16,5" fill="#e2e8f0"/></svg><span style="font-size:10px">완료</span></div>'
-    + '<div style="display:flex;align-items:center;gap:3px"><svg width="20" height="6" viewBox="0 0 20 6"><line x1="0" y1="3" x2="16" y2="3" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/><polygon points="16,1 20,3 16,5" fill="#64748b"/></svg><span style="font-size:10px">미완료</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('r','#ff9999','#991b1b')+'<span>지연</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('y','#fde68a','#92400e')+'<span>진행중</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('g','#86efac','#064e3b')+'<span>완료</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('b','#93c5fd','#1e3a8a')+'<span>처리중</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('x','#94a3b8','#1e293b')+'<span>미착수</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px"><svg width="24" height="8" viewBox="0 0 24 8"><line x1="0" y1="4" x2="19" y2="4" stroke="#e2e8f0" stroke-width="2"/><polygon points="19,1.5 24,4 19,6.5" fill="#e2e8f0"/></svg><span>완료</span></div>'
+    + '<div style="display:flex;align-items:center;gap:5px"><svg width="24" height="8" viewBox="0 0 24 8"><line x1="0" y1="4" x2="19" y2="4" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2"/><polygon points="19,1.5 24,4 19,6.5" fill="#64748b"/></svg><span>미완료</span></div>'
     + '</div>';
   var pipeHtml = '<div class="pipeline-wrap">'
     + '<div class="pipeline-hdr">🏭 설비투자 11단계 프로세스 Digital Twin</div>'
