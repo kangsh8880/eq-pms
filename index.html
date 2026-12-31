@@ -1214,7 +1214,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--tx);
 /* ── 디지털 트윈 SVG 렌더링 ── */
 function buildDigitalTwinSVG(pipeSteps) {
   var n = pipeSteps.length;
-  var gap = 60, r = 20, padL = 40, padR = 40, padT = 32, padB = 60;
+  var gap = 60, r = 16, padL = 40, padR = 40, padT = 28, padB = 50;
   var svgW = padL + (n - 1) * gap + padR;
   var cy = padT + 36; // sphere center Y (name above, counts below)
   // status colors: [highlight, mid, dark]
@@ -2264,15 +2264,15 @@ function pgDash() {
 
   // ── 디지털 트윈 파이프라인 (SVG) ──
   _dtwinSteps = pipeSteps;
-  function lgDot(id,c1,c2){return '<svg width="14" height="14" viewBox="0 0 14 14"><defs><radialGradient id="lg_'+id+'" cx="35%" cy="30%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></radialGradient></defs><circle cx="7" cy="7" r="6" fill="url(#lg_'+id+')"/></svg>';}
-  var legendHtml = '<div class="dtwin-legend">'
-    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('r','#ff9999','#991b1b')+'<span>지연</span></div>'
-    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('y','#fde68a','#92400e')+'<span>진행중</span></div>'
-    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('g','#86efac','#064e3b')+'<span>완료</span></div>'
-    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('b','#93c5fd','#1e3a8a')+'<span>처리중</span></div>'
-    + '<div style="display:flex;align-items:center;gap:5px">'+lgDot('x','#94a3b8','#1e293b')+'<span>미착수</span></div>'
-    + '<div style="display:flex;align-items:center;gap:5px"><svg width="30" height="8" viewBox="0 0 30 8"><line x1="0" y1="4" x2="25" y2="4" stroke="#e2e8f0" stroke-width="2"/><polygon points="25,1.5 30,4 25,6.5" fill="#e2e8f0"/></svg><span>완료</span></div>'
-    + '<div style="display:flex;align-items:center;gap:5px"><svg width="30" height="8" viewBox="0 0 30 8"><line x1="0" y1="4" x2="25" y2="4" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="25,1.5 30,4 25,6.5" fill="#64748b"/></svg><span>미완료</span></div>'
+  function lgDot(id,c1,c2){return '<svg width="10" height="10" viewBox="0 0 10 10"><defs><radialGradient id="lg_'+id+'" cx="35%" cy="30%"><stop offset="0%" stop-color="'+c1+'"/><stop offset="100%" stop-color="'+c2+'"/></radialGradient></defs><circle cx="5" cy="5" r="4.5" fill="url(#lg_'+id+')"/></svg>';}
+  var legendHtml = '<div class="dtwin-legend" style="flex-wrap:nowrap;gap:12px;margin-top:8px">'
+    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('r','#ff9999','#991b1b')+'<span style="font-size:10px">지연</span></div>'
+    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('y','#fde68a','#92400e')+'<span style="font-size:10px">진행중</span></div>'
+    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('g','#86efac','#064e3b')+'<span style="font-size:10px">완료</span></div>'
+    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('b','#93c5fd','#1e3a8a')+'<span style="font-size:10px">처리중</span></div>'
+    + '<div style="display:flex;align-items:center;gap:3px">'+lgDot('x','#94a3b8','#1e293b')+'<span style="font-size:10px">미착수</span></div>'
+    + '<div style="display:flex;align-items:center;gap:3px"><svg width="20" height="6" viewBox="0 0 20 6"><line x1="0" y1="3" x2="16" y2="3" stroke="#e2e8f0" stroke-width="2"/><polygon points="16,1 20,3 16,5" fill="#e2e8f0"/></svg><span style="font-size:10px">완료</span></div>'
+    + '<div style="display:flex;align-items:center;gap:3px"><svg width="20" height="6" viewBox="0 0 20 6"><line x1="0" y1="3" x2="16" y2="3" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2"/><polygon points="16,1 20,3 16,5" fill="#64748b"/></svg><span style="font-size:10px">미완료</span></div>'
     + '</div>';
   var pipeHtml = '<div class="pipeline-wrap">'
     + '<div class="pipeline-hdr">🏭 설비투자 11단계 프로세스 Digital Twin</div>'
