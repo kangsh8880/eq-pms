@@ -3990,8 +3990,15 @@ function _dtRenderStepBar() {
   // ③ EQ_ID
   if (eqIdLbl) eqIdLbl.textContent = eq.eqId || '—';
 
-  // ④ 담당자: gongMaster의 manager 필드
-  if (mgrLbl) mgrLbl.textContent = gongObj.manager ? gongObj.manager + (gongObj.contact ? ' (' + gongObj.contact + ')' : '') : (eq.utiMgr || '—');
+  // ④ 담당자: 업체 담당자 + 기업 담당자 (Master 최신값 우선)
+  var vendList = state.vendorMaster[coId] || [];
+  var vendObj  = vendList.find(function(v){ return v.code === eq.vendCode; }) || {};
+  var vMgr = vendObj.manager || eq.vendMgr || '';
+  var gMgr = gongObj.manager || eq.utiMgr || '';
+  var mgrParts = [];
+  if (vMgr) mgrParts.push('업체:' + vMgr);
+  if (gMgr) mgrParts.push('자사:' + gMgr);
+  if (mgrLbl) mgrLbl.textContent = mgrParts.length ? mgrParts.join(' / ') : '—';
 
   // 진행률
   var _info1 = _dtCalcInfo(eq);
@@ -4688,6 +4695,14 @@ function _saveGong() {
   var gongs = _getGong(_coSelId);
   if (isEdit) { gongs[parseInt(idx)] = obj; } else { gongs.push(obj); gongs.sort(function(a,b){return a.seq-b.seq;}); }
   state.gongMaster[_coSelId] = gongs;
+  // ── 연쇄 업데이트: 이 공정코드를 사용하는 모든 설비의 담당자/연락처 갱신 ──
+  var eqs = state.equipments[_coSelId] || [];
+  eqs.forEach(function(eq) {
+    if (eq.gongCode === code) {
+      eq.utiMgr = obj.manager;
+      eq.utiTel = obj.contact;
+    }
+  });
   saveAll(); _closeGongModal(); pgCompany();
   toast('저장', name + ' 공정이 '+t('msg_saved'), 'success');
 }
@@ -4760,6 +4775,15 @@ function _saveVend() {
   var vends = _getVend(_coSelId);
   if (isEdit) { vends[parseInt(idx)] = obj; } else { vends.push(obj); }
   state.vendorMaster[_coSelId] = vends;
+  // ── 연쇄 업데이트: 이 업체코드를 사용하는 모든 설비의 담당자/연락처 갱신 ──
+  var eqs = state.equipments[_coSelId] || [];
+  eqs.forEach(function(eq) {
+    if (eq.vendCode === code) {
+      eq.vendMgr = obj.manager;
+      eq.vendTel = obj.contact;
+      eq.vendNm  = obj.name;
+    }
+  });
   saveAll(); _closeVendModal(); pgCompany();
   toast('저장', name + ' 업체가 '+t('msg_saved'), 'success');
 }
