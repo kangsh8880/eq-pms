@@ -1210,6 +1210,9 @@ var USERS_DEFAULT = {
 };
 var USERS = lsGet('users') || JSON.parse(JSON.stringify(USERS_DEFAULT));
 
+// ★ GAS 웹 앱 URL (배포 후 여기에 URL 붙여넣기)
+var GAS_WEBAPP_URL = '';
+
 // 일일 보안코드 생성 (날짜 + 사용자ID 기반 결정론적 생성)
 function generateDailyCode(userId, codeType) {
   var today = new Date(); var seed = today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
@@ -1256,6 +1259,14 @@ function doRegister(){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){errEl.textContent='올바른 이메일 형식을 입력하세요.';errEl.style.display='block';return;}
   USERS[id]={fixedPw:pw, name:nm, role:role, email:em, phone:ph};
   lsSet('users',USERS);
+  // GAS 웹 앱에 사용자 자동 등록 (비동기, 실패해도 가입은 완료)
+  if(GAS_WEBAPP_URL){
+    try{
+      fetch(GAS_WEBAPP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify({id:id,email:em,name:nm})
+      }).catch(function(){});
+    }catch(e){}
+  }
   // 가입 직후 오늘 코드 표시
   var c2=generateDailyCode(id,'email'), c3=generateDailyCode(id,'sms');
   var fullPw = pw + c2 + c3;
