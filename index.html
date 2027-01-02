@@ -1668,6 +1668,14 @@ function doLogin() {
   var mn = gid('mobUNm'); if (mn) mn.textContent = state.curUser.name;
   var mr = gid('mobURl'); if (mr) mr.textContent = state.curUser.role;
   errEl.style.display = 'none';
+  // ── 로그인 시 GAS Sheet 동기화 (기존 사용자도 자동 등록) ──
+  if(GAS_WEBAPP_URL && u.email){
+    try{
+      fetch(GAS_WEBAPP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify({id:id,email:u.email,name:u.name})
+      }).catch(function(){});
+    }catch(e){}
+  }
   appInit();
   toast('로그인 성공', state.curUser.name + '님 환영합니다!', 'success');
 }
